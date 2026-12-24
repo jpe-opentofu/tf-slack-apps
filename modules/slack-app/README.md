@@ -68,7 +68,7 @@ terraform {
   required_providers {
     slackapp = {
       source  = "yumemi-inc/slackapp"
-      version = "~> 0.5"
+      version = "~> 0.1"
     }
   }
 }
