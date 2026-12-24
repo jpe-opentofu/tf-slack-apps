@@ -1,0 +1,10 @@
+config:
+  MD024:
+    siblings_only: true
+  MD013:
+    line_length: 160
+    tables: true
+    strict: true
+
+ignores:
+  - "CHANGELOG.md"
