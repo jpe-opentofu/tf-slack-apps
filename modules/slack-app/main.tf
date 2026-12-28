@@ -5,6 +5,9 @@ locals {
     "channels:history",
     "channels:read",
     "chat:write",
+    "commands",
+    "files:read",
+    "files:write",
     "groups:history",
     "groups:read",
     "im:history",
@@ -12,6 +15,8 @@ locals {
     "im:write",
     "lists:read",
     "lists:write",
+    "mpim:history",
+    "mpim:read",
     "reactions:read",
     "reactions:write",
     "users:read",
@@ -26,11 +31,19 @@ locals {
   ] : []
 
   preset_bot_events = var.preset == "socket-agent" ? [
+    "agent_session_stopped",
+    "agent_session_title_changed",
+    "app_context_changed",
+    "app_home_opened",
     "app_mention",
+    "assistant_thread_context_changed",
     "assistant_thread_started",
     "message.channels",
     "message.groups",
     "message.im",
+    "message.mpim",
+    "reaction_added",
+    "reaction_removed",
   ] : []
 
   effective_bot_scopes  = sort(tolist(setunion(toset(var.bot_scopes), toset(local.preset_bot_scopes))))

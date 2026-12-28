@@ -17,6 +17,9 @@ run "socket_agent_merges_bot_scopes_and_events" {
       "channels:history",
       "channels:read",
       "chat:write",
+      "commands",
+      "files:read",
+      "files:write",
       "groups:history",
       "groups:read",
       "im:history",
@@ -24,6 +27,8 @@ run "socket_agent_merges_bot_scopes_and_events" {
       "im:write",
       "lists:read",
       "lists:write",
+      "mpim:history",
+      "mpim:read",
       "reactions:read",
       "reactions:write",
       "users:read",
@@ -33,11 +38,19 @@ run "socket_agent_merges_bot_scopes_and_events" {
 
   assert {
     condition = jsonencode(sort(tolist(output.effective_bot_events))) == jsonencode([
+      "agent_session_stopped",
+      "agent_session_title_changed",
+      "app_context_changed",
+      "app_home_opened",
       "app_mention",
+      "assistant_thread_context_changed",
       "assistant_thread_started",
       "message.channels",
       "message.groups",
       "message.im",
+      "message.mpim",
+      "reaction_added",
+      "reaction_removed",
     ])
     error_message = "The socket-agent preset supplies its bot events."
   }

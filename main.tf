@@ -10,13 +10,15 @@ data "vault_generic_secret" "apps" {
 locals {
   apps_from_secret = {
     for slug, app in var.apps == null ? jsondecode(nonsensitive(data.vault_generic_secret.apps[0].data_json)) : {} : slug => {
-      app_id       = app.app_id
-      name         = app.name
-      display_name = try(app.display_name, null)
-      description  = try(app.description, null)
-      profile      = coalesce(try(app.profile, null), "socket-agent")
-      extra_scopes = try(app.extra_scopes, [])
-      extra_events = try(app.extra_events, [])
+      app_id           = app.app_id
+      name             = app.name
+      display_name     = try(app.display_name, null)
+      description      = try(app.description, null)
+      profile          = coalesce(try(app.profile, null), "socket-agent")
+      extra_scopes     = try(app.extra_scopes, [])
+      extra_events     = try(app.extra_events, [])
+      background_color = try(app.background_color, null)
+      slash_commands   = try(app.slash_commands, [])
     }
   }
 
@@ -33,6 +35,12 @@ module "apps" {
   preset           = each.value.profile
   bot_scopes       = each.value.extra_scopes
   bot_events       = each.value.extra_events
+  background_color = each.value.background_color
+  slash_commands   = each.value.slash_commands
+
+  # Every agent app has the same settings; only names, texts, colour and commands come from its entry.
+  always_online = each.value.profile == "socket-agent"
+  interactivity = { enabled = each.value.profile == "socket-agent" }
 }
 
 # Apps are created out of band (the module's create path stores the returned

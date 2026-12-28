@@ -13,13 +13,20 @@ variable "slack_config_token_kv_path" {
 variable "apps" {
   description = "Optional override for the apps map from OpenBao, set by tests. Every app exists in Slack and is adopted by its app_id."
   type = map(object({
-    app_id       = string
-    name         = string
-    display_name = optional(string)
-    description  = optional(string)
-    profile      = optional(string, "socket-agent")
-    extra_scopes = optional(list(string), [])
-    extra_events = optional(list(string), [])
+    app_id           = string
+    name             = string
+    display_name     = optional(string)
+    description      = optional(string)
+    profile          = optional(string, "socket-agent")
+    extra_scopes     = optional(list(string), [])
+    extra_events     = optional(list(string), [])
+    background_color = optional(string)
+    slash_commands = optional(list(object({
+      command       = string
+      description   = string
+      usage_hint    = optional(string)
+      should_escape = optional(bool, false)
+    })), [])
   }))
   default = null
 

@@ -20,6 +20,11 @@ to the same shape:
 | `profile` | `string` | `"socket-agent"` | Scope and event preset of the module: `"socket-agent"` or `"notifier"`. |
 | `extra_scopes` | `list(string)` | `[]` | Additional bot OAuth scopes on top of the profile. |
 | `extra_events` | `list(string)` | `[]` | Additional bot events on top of the profile. |
+| `background_color` | `string` | `null` | Background colour of the app's card, e.g. `#2d4a3e`. |
+| `slash_commands` | `list(object)` | `[]` | Commands of this app: `command`, `description`, `usage_hint`, `should_escape`. |
+
+Every agent app uses `socket-agent`, so its rights, events and switches are the same. Only its names, texts, colour and
+commands differ. Leave `extra_scopes` empty for an agent.
 
 The committed [`apps.auto.tfvars.example`](apps.auto.tfvars.example) carries
 two fictional entries documenting the override shape.
@@ -95,13 +100,20 @@ Type:
 
 ```hcl
 map(object({
-    app_id       = string
-    name         = string
-    display_name = optional(string)
-    description  = optional(string)
-    profile      = optional(string, "socket-agent")
-    extra_scopes = optional(list(string), [])
-    extra_events = optional(list(string), [])
+    app_id           = string
+    name             = string
+    display_name     = optional(string)
+    description      = optional(string)
+    profile          = optional(string, "socket-agent")
+    extra_scopes     = optional(list(string), [])
+    extra_events     = optional(list(string), [])
+    background_color = optional(string)
+    slash_commands = optional(list(object({
+      command       = string
+      description   = string
+      usage_hint    = optional(string)
+      should_escape = optional(bool, false)
+    })), [])
   }))
 ```
 
