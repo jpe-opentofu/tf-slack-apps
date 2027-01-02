@@ -160,13 +160,28 @@ run "a_manifest_is_merged_over_the_preset" {
   }
 }
 
-run "a_manifest_given_as_text_is_refused" {
+run "a_manifest_given_as_json_text_is_merged" {
   command = plan
 
   variables {
     name             = "Example Agent"
     bot_display_name = "Example Agent"
-    manifest         = "{\"display_information\":{\"name\":\"Example Agent\"}}"
+    manifest         = "{\"settings\":{\"socket_mode_enabled\":false}}"
+  }
+
+  assert {
+    condition     = !jsondecode(output.manifest_json).settings.socket_mode_enabled
+    error_message = "A manifest given as JSON text must be merged like an object."
+  }
+}
+
+run "a_manifest_that_is_not_an_object_is_refused" {
+  command = plan
+
+  variables {
+    name             = "Example Agent"
+    bot_display_name = "Example Agent"
+    manifest         = "Example Agent"
   }
 
   expect_failures = [var.manifest]

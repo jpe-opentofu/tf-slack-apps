@@ -43,12 +43,11 @@ variable "bot_events" {
 
 variable "manifest" {
   type        = any
-  description = "Parts of the app manifest that differ from the preset. Each given setting replaces the preset's in its section."
+  description = "Parts of the app manifest that differ from the preset, as an object or as JSON text. Each given setting replaces the preset's in its section."
   default     = null
 
-  # A manifest given as JSON text would be encoded a second time.
   validation {
-    condition     = var.manifest == null || can(keys(var.manifest))
-    error_message = "The manifest must be an object."
+    condition     = var.manifest == null || can(keys(try(jsondecode(var.manifest), var.manifest)))
+    error_message = "The manifest must be an object, or an object as JSON text."
   }
 }
