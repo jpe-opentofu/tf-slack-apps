@@ -17,9 +17,7 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: tofu
-      tofu_ci: true
       tofu_working_directories: '[".","modules/slack-app"]'
-      tofu_engines: '["tofu"]'
       tofu_test: true
       tofu_security_scan: true
       tofu_docs_check: true
