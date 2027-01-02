@@ -91,7 +91,7 @@ Default: `""`
 
 ### manifest
 
-Description: Parts of the app manifest that differ from the preset. Each given setting replaces the preset's in its section.
+Description: Parts of the app manifest that differ from the preset, as an object or as JSON text. Each given setting replaces the preset's in its section.
 
 Type: `any`
 

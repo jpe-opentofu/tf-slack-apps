@@ -81,7 +81,8 @@ locals {
     }
   }
 
-  manifest_json = jsonencode(merge(var.manifest, { for section, value in local.manifest : section => merge(value, try(var.manifest[section], {})) }))
+  given         = try(jsondecode(var.manifest), var.manifest)
+  manifest_json = jsonencode(merge(local.given, { for section, value in local.manifest : section => merge(value, try(local.given[section], {})) }))
 }
 
 resource "slackapp_application" "this" {
