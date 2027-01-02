@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-opentofu/tf-slack-apps/compare/v0.2.0...v0.3.0) (2027-01-02)
+
+
+### Features
+
+* give socket agents reaction events, file scopes and buttons ([#8](https://github.com/jpe-opentofu/tf-slack-apps/issues/8)) ([6b15790](https://github.com/jpe-opentofu/tf-slack-apps/commit/6b15790871390b4d46e19e32b3c938efcebe0ee1))
+
 ## [0.2.0](https://github.com/jpe-opentofu/tf-slack-apps/compare/v0.1.0...v0.2.0) (2027-01-02)
 
 
