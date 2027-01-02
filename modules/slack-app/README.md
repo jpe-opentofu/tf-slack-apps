@@ -69,7 +69,7 @@ Default: `""`
 
 ### manifest
 
-Description: A complete app manifest, applied in place of the preset and the other inputs.
+Description: A complete app manifest, applied instead of the one built from the other inputs.
 
 Type: `any`
 
