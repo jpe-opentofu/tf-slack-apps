@@ -81,8 +81,10 @@ locals {
     }
   }
 
-  given         = try(jsondecode(var.manifest), var.manifest)
-  manifest_json = jsonencode(merge(local.given, { for section, value in local.manifest : section => merge(value, try(local.given[section], {})) }))
+  given = try(jsondecode(var.manifest), var.manifest)
+  # A setting given as null is left out, for an app whose export does not have it.
+  sections      = { for section, value in local.manifest : section => { for key, setting in merge(value, try(local.given[section], {})) : key => setting if setting != null } }
+  manifest_json = jsonencode(merge(local.given, local.sections))
 }
 
 resource "slackapp_application" "this" {

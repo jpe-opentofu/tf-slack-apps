@@ -175,6 +175,21 @@ run "a_manifest_given_as_json_text_is_merged" {
   }
 }
 
+run "a_null_setting_is_left_out" {
+  command = plan
+
+  variables {
+    name             = "Example Agent"
+    bot_display_name = "Example Agent"
+    manifest         = { settings = { interactivity = null } }
+  }
+
+  assert {
+    condition     = !contains(keys(jsondecode(output.manifest_json).settings), "interactivity")
+    error_message = "A setting given as null must be left out of the manifest."
+  }
+}
+
 run "a_manifest_that_is_not_an_object_is_refused" {
   command = plan
 
