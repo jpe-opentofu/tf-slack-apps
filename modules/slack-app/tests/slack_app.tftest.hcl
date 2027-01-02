@@ -138,7 +138,7 @@ run "empty_user_lists_and_commands_are_omitted" {
   }
 }
 
-run "a_manifest_is_applied_as_it_is" {
+run "a_manifest_is_merged_over_the_preset" {
   command = plan
 
   variables {
@@ -151,8 +151,12 @@ run "a_manifest_is_applied_as_it_is" {
   }
 
   assert {
-    condition     = output.manifest_json == jsonencode(var.manifest)
-    error_message = "A given manifest replaces the preset."
+    condition = (
+      jsondecode(output.manifest_json).display_information == var.manifest.display_information &&
+      jsondecode(output.manifest_json).settings.interactivity.is_enabled &&
+      jsondecode(output.manifest_json).settings.socket_mode_enabled
+    )
+    error_message = "A given setting wins and the preset's other settings stay."
   }
 }
 
