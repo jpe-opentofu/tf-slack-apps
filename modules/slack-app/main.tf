@@ -6,6 +6,8 @@ locals {
       "channels:history",
       "channels:read",
       "chat:write",
+      "files:read",
+      "files:write",
       "groups:history",
       "groups:read",
       "im:history",
@@ -22,11 +24,14 @@ locals {
 
   preset_bot_events = {
     socket-agent = [
+      "app_context_changed",
+      "app_home_opened",
       "app_mention",
-      "assistant_thread_started",
       "message.channels",
       "message.groups",
       "message.im",
+      "reaction_added",
+      "reaction_removed",
     ]
     notifier = []
   }
@@ -43,7 +48,7 @@ locals {
       {
         bot_user = {
           display_name  = var.bot_display_name
-          always_online = false
+          always_online = var.preset == "socket-agent"
         }
         app_home = {
           home_tab_enabled               = false
@@ -69,7 +74,7 @@ locals {
       event_subscriptions = {
         bot_events = sort(distinct(concat(local.preset_bot_events[var.preset], var.bot_events)))
       }
-      interactivity          = { is_enabled = false }
+      interactivity          = { is_enabled = var.preset == "socket-agent" }
       org_deploy_enabled     = false
       socket_mode_enabled    = true
       token_rotation_enabled = false

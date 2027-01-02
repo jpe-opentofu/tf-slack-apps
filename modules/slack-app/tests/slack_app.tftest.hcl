@@ -6,7 +6,7 @@ run "socket_agent_merges_bot_scopes_and_events" {
   variables {
     name             = "Example Agent"
     bot_display_name = "Example Agent"
-    bot_scopes       = ["users:read", "files:read"]
+    bot_scopes       = ["users:read", "channels:join"]
   }
 
   assert {
@@ -14,9 +14,11 @@ run "socket_agent_merges_bot_scopes_and_events" {
       "app_mentions:read",
       "assistant:write",
       "channels:history",
+      "channels:join",
       "channels:read",
       "chat:write",
       "files:read",
+      "files:write",
       "groups:history",
       "groups:read",
       "im:history",
@@ -33,13 +35,21 @@ run "socket_agent_merges_bot_scopes_and_events" {
 
   assert {
     condition = jsondecode(output.manifest_json).settings.event_subscriptions.bot_events == [
+      "app_context_changed",
+      "app_home_opened",
       "app_mention",
-      "assistant_thread_started",
       "message.channels",
       "message.groups",
       "message.im",
+      "reaction_added",
+      "reaction_removed",
     ]
     error_message = "The socket-agent preset supplies its bot events."
+  }
+
+  assert {
+    condition     = jsondecode(output.manifest_json).settings.interactivity.is_enabled && jsondecode(output.manifest_json).features.bot_user.always_online
+    error_message = "A socket-agent app takes button clicks and shows as online."
   }
 }
 
@@ -94,6 +104,11 @@ run "notifier_sets_minimal_scope_without_events" {
   assert {
     condition     = length(jsondecode(output.manifest_json).settings.event_subscriptions.bot_events) == 0
     error_message = "The notifier preset configures no bot events."
+  }
+
+  assert {
+    condition     = !jsondecode(output.manifest_json).settings.interactivity.is_enabled && !jsondecode(output.manifest_json).features.bot_user.always_online
+    error_message = "A notifier takes no clicks and does not show as online."
   }
 }
 
