@@ -43,7 +43,7 @@ variable "bot_events" {
 
 variable "manifest" {
   type        = any
-  description = "Parts of the app manifest that differ from the preset, as an object or as JSON text. Each given setting replaces the preset's in its section."
+  description = "What differs from the preset, as an object or JSON text. A given setting replaces the preset's in its section; null leaves it out."
   default     = null
 
   validation {

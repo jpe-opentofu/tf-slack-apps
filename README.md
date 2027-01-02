@@ -30,6 +30,7 @@ Create the app in Slack, then add an entry to the apps map. The next run imports
 
 Set `manifest` to the `manifest` object in the response of Slack's `apps.manifest.export` to take over an app without changing it.
 `app_id` and `name` stay required. OpenBao limits the strings of one request, so give a large manifest as JSON text.
+A setting given as `null` is left out, for a profile setting the export does not have.
 
 ## Usage
 
