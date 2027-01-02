@@ -40,3 +40,9 @@ variable "bot_events" {
   default     = []
   nullable    = false
 }
+
+variable "manifest" {
+  type        = any
+  description = "A complete app manifest, applied in place of the preset and the other inputs."
+  default     = null
+}

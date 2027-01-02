@@ -67,6 +67,14 @@ Type: `string`
 
 Default: `""`
 
+### manifest
+
+Description: A complete app manifest, applied in place of the preset and the other inputs.
+
+Type: `any`
+
+Default: `null`
+
 ### preset
 
 Description: The scope and event preset: socket-agent or notifier.
