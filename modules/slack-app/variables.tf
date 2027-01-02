@@ -45,4 +45,10 @@ variable "manifest" {
   type        = any
   description = "A complete app manifest, applied instead of the one built from the other inputs."
   default     = null
+
+  # A manifest given as JSON text would be encoded a second time.
+  validation {
+    condition     = var.manifest == null || can(var.manifest.display_information.name)
+    error_message = "The manifest must be an object with display_information.name."
+  }
 }

@@ -140,3 +140,15 @@ run "a_manifest_is_applied_as_it_is" {
     error_message = "A given manifest replaces the preset."
   }
 }
+
+run "a_manifest_given_as_text_is_refused" {
+  command = plan
+
+  variables {
+    name             = "Example Agent"
+    bot_display_name = "Example Agent"
+    manifest         = "{\"display_information\":{\"name\":\"Example Agent\"}}"
+  }
+
+  expect_failures = [var.manifest]
+}
