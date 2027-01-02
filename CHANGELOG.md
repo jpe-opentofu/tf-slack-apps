@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-opentofu/tf-slack-apps/compare/v0.1.0...v0.2.0) (2027-01-02)
+
+
+### Features
+
+* apply the manifest an app entry carries ([#6](https://github.com/jpe-opentofu/tf-slack-apps/issues/6)) ([11ec346](https://github.com/jpe-opentofu/tf-slack-apps/commit/11ec346162626b2493a03fd7bff2a180bdf6c520))
+
 ## 0.1.0 (2026-12-24)
 
 
