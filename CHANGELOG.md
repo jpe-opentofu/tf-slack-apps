@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-opentofu/tf-slack-apps/compare/v0.3.0...v0.4.0) (2027-01-02)
+
+
+### Features
+
+* accept an app manifest as JSON text ([#12](https://github.com/jpe-opentofu/tf-slack-apps/issues/12)) ([c2642df](https://github.com/jpe-opentofu/tf-slack-apps/commit/c2642dffd4b66830366dcf63bf826dce4cb6a2f7))
+* leave out a setting the manifest gives as null ([#13](https://github.com/jpe-opentofu/tf-slack-apps/issues/13)) ([dfe4006](https://github.com/jpe-opentofu/tf-slack-apps/commit/dfe4006ad7adaf1e56dc3b675b301439e9fa2895))
+* merge a given manifest over the profile ([#10](https://github.com/jpe-opentofu/tf-slack-apps/issues/10)) ([adb24cf](https://github.com/jpe-opentofu/tf-slack-apps/commit/adb24cf024cbf2dea7b6d5e4888455c8bc9197f7))
+
 ## [0.3.0](https://github.com/jpe-opentofu/tf-slack-apps/compare/v0.2.0...v0.3.0) (2027-01-02)
 
 
