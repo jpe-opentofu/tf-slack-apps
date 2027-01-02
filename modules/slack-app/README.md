@@ -2,6 +2,28 @@
 
 Renders the manifest of one Slack app and applies it to the imported app. The caller configures the Slack provider.
 
+## Installation
+
+Call the module from a root that configures the Slack provider:
+
+```hcl
+module "slack_app" {
+  source = "./modules/slack-app"
+
+  name             = "Example Agent"
+  bot_display_name = "Example Agent"
+}
+```
+
+## Usage
+
+The tests need no login:
+
+```sh
+tofu -chdir=modules/slack-app init -backend=false
+tofu -chdir=modules/slack-app test
+```
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -69,7 +91,7 @@ Default: `""`
 
 ### manifest
 
-Description: A complete app manifest, applied instead of the one built from the other inputs.
+Description: Parts of the app manifest that differ from the preset. Each given setting replaces the preset's in its section.
 
 Type: `any`
 
