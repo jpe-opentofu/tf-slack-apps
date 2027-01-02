@@ -75,10 +75,12 @@ locals {
       token_rotation_enabled = false
     }
   }
+
+  manifest_json = var.manifest == null ? jsonencode(local.manifest) : jsonencode(var.manifest)
 }
 
 resource "slackapp_application" "this" {
-  manifest = jsonencode(local.manifest)
+  manifest = local.manifest_json
 
   lifecycle {
     prevent_destroy = true

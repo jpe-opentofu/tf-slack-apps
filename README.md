@@ -26,6 +26,10 @@ Create the app in Slack, then add an entry to the apps map. The next run imports
 | `profile` | `string` | `"socket-agent"` | Preset of the module: `"socket-agent"` or `"notifier"`. |
 | `extra_scopes` | `list(string)` | `[]` | Bot OAuth scopes on top of the profile. |
 | `extra_events` | `list(string)` | `[]` | Bot events on top of the profile. |
+| `manifest` | `any` | `null` | Complete app manifest, applied instead of the one built from `profile` and the other attributes. |
+
+Set `manifest` to the `manifest` object in the response of Slack's `apps.manifest.export` to take over an app without changing it.
+`app_id` and `name` stay required.
 
 ## Usage
 

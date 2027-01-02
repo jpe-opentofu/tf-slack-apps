@@ -5,5 +5,5 @@ output "app_id" {
 
 output "manifest_json" {
   description = "The rendered Slack app manifest JSON."
-  value       = jsonencode(local.manifest)
+  value       = local.manifest_json
 }

@@ -25,6 +25,7 @@ module "apps" {
   preset           = try(each.value.profile, null)
   bot_scopes       = try(each.value.extra_scopes, null)
   bot_events       = try(each.value.extra_events, null)
+  manifest         = try(each.value.manifest, null)
 }
 
 # Every app is imported, never created: the create path stores the app's

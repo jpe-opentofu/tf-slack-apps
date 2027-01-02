@@ -122,3 +122,33 @@ run "empty_user_lists_and_commands_are_omitted" {
     error_message = "User scopes, user events and slash commands are left out, as Slack's export leaves them out."
   }
 }
+
+run "a_manifest_is_applied_as_it_is" {
+  command = plan
+
+  variables {
+    name             = "Example Agent"
+    bot_display_name = "Example Agent"
+    manifest = {
+      display_information = { name = "Example Agent", background_color = "#000000" }
+      settings            = { interactivity = { is_enabled = true } }
+    }
+  }
+
+  assert {
+    condition     = output.manifest_json == jsonencode(var.manifest)
+    error_message = "A given manifest replaces the preset."
+  }
+}
+
+run "a_manifest_given_as_text_is_refused" {
+  command = plan
+
+  variables {
+    name             = "Example Agent"
+    bot_display_name = "Example Agent"
+    manifest         = "{\"display_information\":{\"name\":\"Example Agent\"}}"
+  }
+
+  expect_failures = [var.manifest]
+}
