@@ -1,26 +1,18 @@
-# The apps map is stored as a JSON payload in OpenBao. Optional keys fall back
-# to the same defaults the apps override declares; the module's preset
-# validation rejects unknown profile values at plan time.
 # A generic read: the apps map keys feed for_each, so it cannot come from an ephemeral read.
 data "vault_generic_secret" "apps" {
-  count = var.apps == null ? 1 : 0
-  path  = "config/${var.slack_apps_kv_path}"
+  path = "config/${var.slack_apps_kv_path}"
+
+  lifecycle {
+    # OpenTofu skips an import with an empty ID and would create the app.
+    postcondition {
+      condition     = alltrue([for app in jsondecode(nonsensitive(self.data_json)) : can(regex("^A[A-Z0-9]+$", app.app_id))])
+      error_message = "Every entry of the apps map needs the app_id of an app that exists in Slack."
+    }
+  }
 }
 
 locals {
-  apps_from_secret = {
-    for slug, app in var.apps == null ? jsondecode(nonsensitive(data.vault_generic_secret.apps[0].data_json)) : {} : slug => {
-      app_id       = app.app_id
-      name         = app.name
-      display_name = try(app.display_name, null)
-      description  = try(app.description, null)
-      profile      = coalesce(try(app.profile, null), "socket-agent")
-      extra_scopes = try(app.extra_scopes, [])
-      extra_events = try(app.extra_events, [])
-    }
-  }
-
-  apps = var.apps != null ? var.apps : local.apps_from_secret
+  apps = jsondecode(nonsensitive(data.vault_generic_secret.apps.data_json))
 }
 
 module "apps" {
@@ -28,19 +20,18 @@ module "apps" {
   for_each = local.apps
 
   name             = each.value.name
-  bot_display_name = each.value.display_name != null ? each.value.display_name : each.value.name
-  description      = each.value.description != null ? each.value.description : ""
-  preset           = each.value.profile
-  bot_scopes       = each.value.extra_scopes
-  bot_events       = each.value.extra_events
+  bot_display_name = coalesce(try(each.value.display_name, null), each.value.name)
+  description      = try(each.value.description, null)
+  preset           = try(each.value.profile, null)
+  bot_scopes       = try(each.value.extra_scopes, null)
+  bot_events       = try(each.value.extra_events, null)
 }
 
-# Apps are created out of band (the module's create path stores the returned
-# client and signing credentials in state), so every entry of the apps map
-# imports its existing app by app_id. Completed imports are skipped on later
-# applies, and a newly added slug adopts its app the same way.
+# Every app is imported, never created: the create path stores the app's
+# client and signing credentials in state.
 import {
   for_each = local.apps
-  to       = module.apps[each.key].slackapp_application.this
-  id       = each.value.app_id
+
+  to = module.apps[each.key].slackapp_application.this
+  id = each.value.app_id
 }

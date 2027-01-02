@@ -1,50 +1,40 @@
 # tf-slack-apps
 
-This root manages every Slack app through the
-[`slack-app`](modules/slack-app/) module, called once per entry
-of the `apps` map (`for_each`). The Terrakube workspace is `slack-apps`.
+OpenTofu root of the Slack apps, for the Terrakube workspace `slack-apps`. Each entry of the apps map in OpenBao is one app, declared through the
+[`slack-app`](modules/slack-app/) module.
 
-## Inputs
+## Installation
 
-The generated table is at the end of this page.
+Create the app in Slack, then add an entry to the apps map. The next run imports the app and applies its manifest.
 
-Each `apps` entry — and each entry of the OpenBao JSON payload, which decodes
-to the same shape:
+```json
+{
+  "example-agent": {
+    "app_id": "A0EXAMPLE01",
+    "name": "Example Agent",
+    "profile": "socket-agent"
+  }
+}
+```
 
 | Attribute | Type | Default | Description |
 | --- | --- | --- | --- |
-| `app_id` | `string` | Required | Slack app ID of the existing app, e.g. `A0EXAMPLE01`. |
+| `app_id` | `string` | Required | ID of the app in Slack. |
 | `name` | `string` | Required | Slack app name. |
-| `display_name` | `string` | `null` | Bot display name; falls back to `name`. |
-| `description` | `string` | `null` | Slack app description. |
-| `profile` | `string` | `"socket-agent"` | Scope and event preset of the module: `"socket-agent"` or `"notifier"`. |
-| `extra_scopes` | `list(string)` | `[]` | Additional bot OAuth scopes on top of the profile. |
-| `extra_events` | `list(string)` | `[]` | Additional bot events on top of the profile. |
+| `display_name` | `string` | `name` | Bot display name. |
+| `description` | `string` | `""` | Slack app description. |
+| `profile` | `string` | `"socket-agent"` | Preset of the module: `"socket-agent"` or `"notifier"`. |
+| `extra_scopes` | `list(string)` | `[]` | Bot OAuth scopes on top of the profile. |
+| `extra_events` | `list(string)` | `[]` | Bot events on top of the profile. |
 
-The committed [`apps.auto.tfvars.example`](apps.auto.tfvars.example) carries
-two fictional entries documenting the override shape.
+## Usage
 
-## Supplying values at run time
+Plans and applies run in the workspace. The module tests need no login:
 
-Both inputs are read from OpenBao at run time, like the sibling roots: the
-hashicorp/vault provider is pinned alongside slackapp, and authentication
-comes from the environment. The app configuration token is read through an
-`ephemeral "vault_kv_secret_v2"` block so it never lands in state; the apps
-map is read through a `data "vault_generic_secret"` block (skipped when the
-`apps` override is set) whose `data_json` payload decodes directly to the apps
-map; its keys feed `for_each`, so it cannot be an ephemeral read. The two KV paths are plain
-(non-sensitive) variables, so they reach the remote run as ordinary
-workspace variables.
-
-## Adoption
-
-Apps are created out of band; this root never creates one. The generated
-`import` blocks cover every entry of the apps map, so the first apply adopts
-each existing app by its `app_id` and later applies skip completed imports.
-Importing avoids the module's create path, which stores the returned client
-and signing credentials in state.
-
-## Reference
+```sh
+tofu -chdir=modules/slack-app init -backend=false
+tofu -chdir=modules/slack-app test
+```
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -79,33 +69,9 @@ The following resources are used by this module:
 
 - [vault_generic_secret.apps](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 
-## Required Inputs
-
-No required inputs.
-
 ## Optional Inputs
 
 The following input variables are optional (have default values):
-
-### apps
-
-Description: Optional override for the apps map from OpenBao, set by tests. Every app exists in Slack and is adopted by its app\_id.
-
-Type:
-
-```hcl
-map(object({
-    app_id       = string
-    name         = string
-    display_name = optional(string)
-    description  = optional(string)
-    profile      = optional(string, "socket-agent")
-    extra_scopes = optional(list(string), [])
-    extra_events = optional(list(string), [])
-  }))
-```
-
-Default: `null`
 
 ### slack\_apps\_kv\_path
 

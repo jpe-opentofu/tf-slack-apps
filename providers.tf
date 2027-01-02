@@ -1,5 +1,3 @@
-# Slack app manifests as code — one slackapp_application per entry of the apps
-# map, through the slack-app module in modules/slack-app.
 terraform {
   required_version = ">= 1.11"
 
@@ -28,9 +26,7 @@ provider "vault" {
   skip_child_token = true
 }
 
-# Both inputs (the apps map and the app configuration token) are read from
-# OpenBao at run time, like the sibling roots. The token backs the provider
-# configuration, so it is read ephemerally: it is never written to state.
+# The provider configuration takes the token, so an ephemeral read keeps it out of state.
 ephemeral "vault_kv_secret_v2" "slack_config" {
   mount = "secrets-external"
   name  = var.slack_config_token_kv_path
