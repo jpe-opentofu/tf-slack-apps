@@ -5,7 +5,7 @@ data "vault_generic_secret" "apps" {
   lifecycle {
     # OpenTofu skips an import with an empty ID and would create the app.
     postcondition {
-      condition     = alltrue([for app in jsondecode(nonsensitive(self.data_json)) : try(startswith(app.app_id, "A"), false)])
+      condition     = alltrue([for app in jsondecode(nonsensitive(self.data_json)) : can(regex("^A[A-Z0-9]+$", app.app_id))])
       error_message = "Every entry of the apps map needs the app_id of an app that exists in Slack."
     }
   }
